@@ -1,4 +1,4 @@
-import { Mail, Lock, EyeOff, ShieldCheck, ArrowRight } from "lucide-react";
+import { Mail, Lock, Eye, EyeOff, ShieldCheck, ArrowRight } from "lucide-react";
 import { login } from "../../services/authService";
 import { useState } from "react";
 import toast from "react-hot-toast";
@@ -12,6 +12,7 @@ const LoginForm = () => {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
 
   const { setUser } = useAuth();
 
@@ -99,7 +100,7 @@ const LoginForm = () => {
               <Lock size={20} className="text-gray-400" />
 
               <input
-                type="password"
+                type={showPassword ? "text" : "password"}
                 placeholder="Enter your password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -107,10 +108,15 @@ const LoginForm = () => {
                 className="ml-3 w-full outline-none"
               />
 
-              <EyeOff
-                size={20}
-                className="text-gray-400 cursor-pointer"
-              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                className="text-gray-400 hover:text-gray-600 transition focus:outline-none"
+                tabIndex={-1}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+              >
+                {showPassword ? <Eye size={20} /> : <EyeOff size={20} />}
+              </button>
             </div>
           </div>
 
