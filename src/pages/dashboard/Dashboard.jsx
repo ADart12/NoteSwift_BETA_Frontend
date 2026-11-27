@@ -10,6 +10,7 @@ import EmployeeMonthlyAttendance from "../../components/dashboardCommon/Employee
 import SelfAttendanceWidget from "../../components/attendanceCompo/SelfAttendanceWidget";
 import FinanceDashboard from "./FinanceDashboard";
 import CEODashboard from "./CEODashboard";
+import HRDashboard from "./HRDashboard";
 
 import { useEffect, useState, useMemo } from "react";
 import { getDashboardStats, employeeStats } from "../../Data/statsCards";
@@ -42,6 +43,18 @@ const Dashboard = () => {
       role === "finance_manager" ||
       ((role === "manager" || role === "c_level") &&
         (deptName === "finance" || deptCode === "FIN" || designation.includes("finance")))
+    );
+  }, [user]);
+
+  // Detect HR Manager / CHRO → show HR Dashboard
+  const isHRManager = useMemo(() => {
+    if (!user) return false;
+    const role = (user.role || "").toLowerCase();
+    const deptName = (user.department?.name || "").toLowerCase();
+    const deptCode = (user.department?.code || "").toUpperCase();
+    return (
+      (role === "manager" || role === "c_level") &&
+      (deptName === "human resources" || deptName === "hr" || deptCode === "HR")
     );
   }, [user]);
 
@@ -81,9 +94,9 @@ const Dashboard = () => {
     });
   }, [currentTime]);
 
-  // Fetch Summary & Overview for Admin and Managers (non-finance)
+  // Fetch Summary & Overview for Admin and Managers (non-finance, non-hr)
   useEffect(() => {
-    if (!user || user.role === "employee" || isFinanceManager) return;
+    if (!user || user.role === "employee" || isFinanceManager || isHRManager) return;
 
     const fetchData = async () => {
       try {
@@ -99,7 +112,7 @@ const Dashboard = () => {
     };
 
     fetchData();
-  }, [user, isFinanceManager]);
+  }, [user, isFinanceManager, isHRManager]);
 
   const stats = getDashboardStats(summary);
 
@@ -119,6 +132,11 @@ const Dashboard = () => {
   // ⭐ If user is Finance Manager, display the dedicated Finance Dashboard matching Image 3!
   if (isFinanceManager) {
     return <FinanceDashboard />;
+  }
+
+  // ⭐ If user is HR Manager / CHRO, display the HR Dashboard
+  if (isHRManager) {
+    return <HRDashboard />;
   }
 
   return (
