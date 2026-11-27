@@ -66,7 +66,7 @@ const LoginForm = () => {
         <p className="text-center text-gray-500 mt-3 text-lg">
           Sign in to continue to the
           <br />
-          Attendance Management System
+          Noteswift ERP System
         </p>
 
         <form onSubmit={handleSubmit}>
@@ -155,13 +155,7 @@ const LoginForm = () => {
           <div className="flex-1 border-t"></div>
         </div>
 
-        {/* Admin Button */}
-
-        <button
-          className="w-full h-14 rounded-xl border-2 border-blue-300 flex justify-center items-center gap-3 font-semibold text-lg hover:bg-blue-50">
-          <ShieldCheck size={20} className="text-blue-600" />
-          Sign in as Admin
-        </button>
+      
 
         {/* Footer */}
 

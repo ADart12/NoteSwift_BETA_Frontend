@@ -29,21 +29,20 @@ const LeftPanel = () => {
               </h1>
 
               <p className="text-blue-600">
-                Attendance Management
+                Integrated Management System
               </p>
             </div>
 
           </div>
 
           <h2 className="text-5xl font-bold text-blue-900 mt-16 leading-tight">
-            Smarter Attendance,
+            One Platform.
             <br />
-            Better Productivity
+            Every Team. Every Process.
           </h2>
 
           <p className="text-gray-600 mt-6 text-lg">
-            Manage, track and analyze attendance
-            effortlessly with Noteswift.
+            Run projects, people, attendance, finance and reports from one connected ERP built for your whole company.
           </p>
         </div>
 
