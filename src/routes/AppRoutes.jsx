@@ -59,6 +59,35 @@ import ExpensesPage from "../pages/finance/ExpensesPage";
 import InvoicesPage from "../pages/finance/InvoicesPage";
 
 // =====================================================
+// SMART ATTENDANCE WRAPPER (auto-detects role + dept)
+// =====================================================
+
+/**
+ * When an admin/CEO/super_admin visits /attendance they see ALL employees.
+ * When a c_level manager visits /attendance, only their own department's
+ * lower-level staff (manager/staff/employee) is shown — the backend already
+ * enforces this; we additionally lock the department dropdown on the UI.
+ */
+const AttendanceWithDeptContext = () => {
+  const { user } = useAuth();
+  const role = (user?.role || "").toLowerCase();
+
+  // Admins, CEO, super_admin → full unrestricted view
+  if (role === "admin" || role === "super_admin" || role === "ceo") {
+    return <Attendance />;
+  }
+
+  // C-Level: locked to their own department, lower-level staff only
+  if (role === "c_level") {
+    const deptId = user?.department?._id || user?.department || "";
+    return <Attendance departmentFilter={deptId} lockDepartment={true} />;
+  }
+
+  // Generic manager: show all by default (they can filter themselves)
+  return <Attendance />;
+};
+
+// =====================================================
 // SMART EMPLOYEES WRAPPER (auto-detects dept context)
 // =====================================================
 
@@ -280,8 +309,8 @@ const AppRoutes = () => {
         <Route
           path="/attendance"
           element={
-            <RoleRoute allowedRoles={["admin", "manager"]}>
-              <Attendance />
+            <RoleRoute allowedRoles={["admin", "manager", "c_level"]}>
+              <AttendanceWithDeptContext />
             </RoleRoute>
           }
         />

@@ -10,9 +10,16 @@ import { getTodayAttendance } from "../../services/attendenceServices";
 import { getDashboardSummary } from "../../services/dashboardSummary";
 import { getDashboardStats } from "../../Data/statsCards";
 
-const Attendance = () => {
+/**
+ * departmentFilter – when provided, locks the view to that department only
+ *                    (used for c_level / department managers).
+ * lockDepartment   – when true, hides the department dropdown so the user
+ *                    cannot switch to another department.
+ */
+const Attendance = ({ departmentFilter = "", lockDepartment = false }) => {
   const [search, setSearch] = useState("");
-  const [department, setDepartment] = useState("");
+  // If a departmentFilter is passed in, start with it locked
+  const [department, setDepartment] = useState(departmentFilter);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [debouncedSearch, setDebouncedSearch] = useState("");
@@ -20,6 +27,13 @@ const Attendance = () => {
   const [employees, setEmployees] = useState([]);
   const [loading, setLoading] = useState(false);
   const [summary, setSummary] = useState(null);
+
+  // If the parent changes the departmentFilter (e.g. on role change), sync it
+  useEffect(() => {
+    if (departmentFilter) {
+      setDepartment(departmentFilter);
+    }
+  }, [departmentFilter]);
 
   const fetchSummary = useCallback(async () => {
     try {
@@ -34,10 +48,13 @@ const Attendance = () => {
     try {
       setLoading(true);
 
+      // For locked-department views (c_level), always pass the locked dept
+      const activeDepartment = lockDepartment ? departmentFilter : department;
+
       const [employeesData, attendanceData] = await Promise.all([
         getEmployees({
           search: debouncedSearch,
-          department,
+          department: activeDepartment,
           page: currentPage,
           limit: 10,
         }),
@@ -74,7 +91,7 @@ const Attendance = () => {
     } finally {
       setLoading(false);
     }
-  }, [debouncedSearch, department, currentPage]);
+  }, [debouncedSearch, department, currentPage, departmentFilter, lockDepartment]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -117,8 +134,9 @@ const Attendance = () => {
         search={search}
         setSearch={setSearch}
         department={department}
-        setDepartment={setDepartment}
+        setDepartment={lockDepartment ? () => {} : setDepartment}
         setCurrentPage={setCurrentPage}
+        lockDepartment={lockDepartment}
       />
 
       <AttendanceTable
