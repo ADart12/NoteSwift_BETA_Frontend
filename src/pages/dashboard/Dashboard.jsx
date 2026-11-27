@@ -11,6 +11,7 @@ import SelfAttendanceWidget from "../../components/attendanceCompo/SelfAttendanc
 import FinanceDashboard from "./FinanceDashboard";
 import CEODashboard from "./CEODashboard";
 import HRDashboard from "./HRDashboard";
+import TechDashboard from "./TechDashboard";
 
 import { useEffect, useState, useMemo } from "react";
 import { getDashboardStats, employeeStats } from "../../Data/statsCards";
@@ -58,6 +59,21 @@ const Dashboard = () => {
     );
   }, [user]);
 
+  // Detect Tech Manager / CTO → show Tech Dashboard
+  const isTechManager = useMemo(() => {
+    if (!user) return false;
+    const role = (user.role || "").toLowerCase();
+    const deptName = (user.department?.name || "").toLowerCase();
+    const deptCode = (user.department?.code || "").toUpperCase();
+    return (
+      (role === "manager" || role === "c_level") &&
+      (deptName === "technology" ||
+        deptName === "software development" ||
+        deptCode === "TECH" ||
+        deptCode === "SD")
+    );
+  }, [user]);
+
   const [summary, setSummary] = useState(null);
   const [overview, setOverview] = useState([]);
   const [currentTime, setCurrentTime] = useState(new Date());
@@ -96,7 +112,7 @@ const Dashboard = () => {
 
   // Fetch Summary & Overview for Admin and Managers (non-finance, non-hr)
   useEffect(() => {
-    if (!user || user.role === "employee" || isFinanceManager || isHRManager) return;
+    if (!user || user.role === "employee" || isFinanceManager || isHRManager || isTechManager) return;
 
     const fetchData = async () => {
       try {
@@ -112,7 +128,7 @@ const Dashboard = () => {
     };
 
     fetchData();
-  }, [user, isFinanceManager, isHRManager]);
+  }, [user, isFinanceManager, isHRManager, isTechManager]);
 
   const stats = getDashboardStats(summary);
 
@@ -137,6 +153,11 @@ const Dashboard = () => {
   // ⭐ If user is HR Manager / CHRO, display the HR Dashboard
   if (isHRManager) {
     return <HRDashboard />;
+  }
+
+  // ⭐ If user is Tech Manager / CTO, display the Tech Dashboard
+  if (isTechManager) {
+    return <TechDashboard />;
   }
 
   return (
