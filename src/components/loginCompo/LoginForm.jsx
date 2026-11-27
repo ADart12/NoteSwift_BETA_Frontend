@@ -46,7 +46,7 @@ const LoginForm = () => {
 
 
   return (
-    <div className="flex items-center justify-center bg-white px-8 py-12 lg:px-16">
+    <div className="space-y-6">
       <div className="w-full max-w-md">
 
         {/* Logo */}
