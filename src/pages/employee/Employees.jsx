@@ -8,11 +8,15 @@ import EmployeeCard from "../../components/employeesCompo/EmployeeCard";
 import { getEmployees } from "../../services/employeeServies";
 import { getDepartments } from "../../services/invitationServices";
 import { LayoutGrid, List } from "lucide-react";
+import { useAuth } from "../../context/AuthContext";
 
 // departmentFilter: optional string like "Technology", "Academic", "Human Resources", "Finance"
 // When provided, employees are locked to that department and the dept dropdown is hidden.
 const Employee = ({ departmentFilter }) => {
   const navigate = useNavigate();
+  const { user } = useAuth();
+  // c_level officers (CTO, CHO, CFO etc.) can VIEW team but cannot add employees
+  const canAddEmployee = user?.role !== "c_level";
   const [employees, setEmployees] = useState([]);
   const [totalEmployees, setTotalEmployees] = useState(0);
   const [totalPages, setTotalPages] = useState(1);
@@ -107,12 +111,14 @@ const Employee = ({ departmentFilter }) => {
         subtitleClassName="mt-2 text-lg text-blue-100/90 font-normal"
         rightContent={
           <div className="flex items-center gap-3">
-            <button
-              onClick={() => navigate("/invite-employee")}
-              className="bg-white text-blue-700 px-6 py-3 rounded-xl font-semibold hover:bg-blue-50 transition shadow-sm"
-            >
-              + Add Employee
-            </button>
+            {canAddEmployee && (
+              <button
+                onClick={() => navigate("/invite-employee")}
+                className="bg-white text-blue-700 px-6 py-3 rounded-xl font-semibold hover:bg-blue-50 transition shadow-sm"
+              >
+                + Add Employee
+              </button>
+            )}
           </div>
         }
       />

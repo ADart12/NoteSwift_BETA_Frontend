@@ -58,6 +58,12 @@ import BudgetPage from "../pages/finance/BudgetPage";
 import ExpensesPage from "../pages/finance/ExpensesPage";
 import InvoicesPage from "../pages/finance/InvoicesPage";
 
+// =========================
+// ENGINEERING (TECH MANAGER / CTO)
+// =========================
+import ProjectsSprints from "../pages/engineering/ProjectsSprints";
+import DevTasks from "../pages/engineering/DevTasks";
+
 // =====================================================
 // SMART ATTENDANCE WRAPPER (auto-detects role + dept)
 // =====================================================
@@ -503,7 +509,27 @@ const AppRoutes = () => {
             ACADEMIC MANAGER
         ================================================= */}
 
+        {/* =================================================
+            ENGINEERING / TECH MANAGER (CTO)
+        ================================================= */}
+
         <Route
+          path="/engineering/projects"
+          element={
+            <DepartmentRoute department="Technology">
+              <ProjectsSprints />
+            </DepartmentRoute>
+          }
+        />
+
+        <Route
+          path="/engineering/tasks"
+          element={
+            <DepartmentRoute department="Technology">
+              <DevTasks />
+            </DepartmentRoute>
+          }
+        />        <Route
           path="/academic"
           element={
             <DepartmentRoute department="Academic">

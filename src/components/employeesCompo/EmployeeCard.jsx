@@ -1,6 +1,10 @@
 import { Eye, Pencil, Trash2 } from "lucide-react";
+import { useAuth } from "../../context/AuthContext";
 
 const EmployeeCard = ({ employee }) => {
+  const { user } = useAuth();
+  const canModify = user?.role !== "c_level";
+
   const departmentName =
     typeof employee?.department === "object"
       ? employee?.department?.name
@@ -34,19 +38,23 @@ const EmployeeCard = ({ employee }) => {
           <Eye size={18} />
         </button>
 
-        <button
-          className="p-2 rounded-lg bg-green-50 hover:bg-green-100 text-green-600 transition"
-          title="Edit Employee"
-        >
-          <Pencil size={18} />
-        </button>
+        {canModify && (
+          <button
+            className="p-2 rounded-lg bg-green-50 hover:bg-green-100 text-green-600 transition"
+            title="Edit Employee"
+          >
+            <Pencil size={18} />
+          </button>
+        )}
 
-        <button
-          className="p-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 transition"
-          title="Delete Employee"
-        >
-          <Trash2 size={18} />
-        </button>
+        {canModify && (
+          <button
+            className="p-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 transition"
+            title="Delete Employee"
+          >
+            <Trash2 size={18} />
+          </button>
+        )}
       </div>
     </div>
   );
