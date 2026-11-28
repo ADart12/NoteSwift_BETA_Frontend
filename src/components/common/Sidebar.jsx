@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { LogOut, X, AlertTriangle, Camera, Coins } from "lucide-react";
+import logoImg from "../../assets/logo.png";
 import { getMenu } from "../../Data/menu";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
@@ -74,9 +75,11 @@ const Sidebar = ({ closeSidebar }) => {
         {/* Logo */}
         <div className="flex items-center justify-between p-6 border-b shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-blue-600 text-white font-bold flex items-center justify-center text-xl shadow-xs">
-              N
-            </div>
+            <img
+              src={logoImg}
+              alt="Noteswift Logo"
+              className="w-10 h-10 rounded-xl object-contain shadow-xs"
+            />
 
             <div>
               <h2 className="text-xl font-bold text-gray-900 tracking-tight">
